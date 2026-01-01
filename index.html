@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FoodExpress - NFC Corner</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <!-- Header -->
+  <header class="header">
+    <div class="logo">🍴 FoodExpress - <span>NFC Corner</span></div>
+    <input type="text" placeholder="Search dishes, e.g., paneer..." class="search-bar" onkeyup="searchDish(this.value)">
+    <div class="cart-icon" onclick="toggleCart()">
+      🛒 <span id="cart-count">0</span>
+    </div>
+  </header>
+
+  <main class="main-container">
+    <!-- Left Sidebar -->
+    <aside class="sidebar-left">
+      <h3>Categories</h3>
+      <ul>
+        <li onclick="filterCategory('All')">All</li>
+        <li onclick="filterCategory('Paneer')">Paneer</li>
+        <li onclick="filterCategory('Chicken')">Chicken</li>
+        <li onclick="filterCategory('Dal')">Dal</li>
+        <li onclick="filterCategory('Rice')">Rice</li>
+        <li onclick="filterCategory('Pizza')">Pizza</li>
+        <li onclick="filterCategory('Snacks')">Snacks</li>
+        <li onclick="filterCategory('Rolls')">Rolls</li>
+        <li onclick="filterCategory('Momos')">Momos</li>
+        <li onclick="filterCategory('Thali')">Thali</li>
+        <li onclick="filterCategory('Drinks')">Drinks</li>
+        <li onclick="filterCategory('Bread')">Bread</li>
+      </ul>
+    </aside>
+
+    <!-- Middle Content -->
+    <section class="content">
+      <div class="hero">
+        <h1>Fresh food, delivered fast 🍔🍕</h1>
+        <p>Real menu from NFC Food Corner — browse, add & enjoy.</p>
+      </div>
+
+      <h2>All Dishes</h2>
+      <div class="dish-list" id="dish-list"></div>
+    </section>
+
+    <!-- Right Sidebar -->
+    <aside class="sidebar-right">
+      <div class="offers">
+        <h3>🔥 Special Offers</h3>
+        <p>Get 10% off on Paneer Butter Masala</p>
+        <p>Free dip with Butter Chicken</p>
+      </div>
+      <div class="recommend">
+        <h3>🍽 Chef's Special</h3>
+        <p id="chef-special">Shahi Paneer - ₹180</p>
+      </div>
+    </aside>
+  </main>
+
+  <!-- Cart Drawer -->
+  <div id="cart-drawer" class="cart-drawer">
+    <span class="close-btn" onclick="toggleCart()">✖</span>
+    <h2>Your Cart</h2>
+    <ul id="cart-items"></ul>
+
+    <!-- Delivery Address Input -->
+    <div class="delivery-section">
+      <label for="delivery-address">📍 Delivery Address:</label>
+      <textarea id="delivery-address" placeholder="Enter your full address..." required></textarea>
+    </div>
+
+    <div class="cart-summary">
+      <p>Subtotal: ₹<span id="subtotal">0</span></p>
+      <p>Delivery: ₹40</p>
+      <h3>Total: ₹<span id="total">0</span></h3>
+    </div>
+    <button class="checkout-btn" onclick="checkout()">Proceed to Checkout</button>
+  </div>
+
+
+  <!-- Footer -->
+  <footer class="footer">
+    <p>📍 NFC Food Corner, Near GBU Campus</p>
+    <p>📞 +91 9876543210 | ⏰ 10am - 11pm</p>
+    <p>Follow us: 🌐 FB | 📸 Instagram | 🐦 Twitter</p>
+    <p>© 2025 <span>FoodExpress - NFC Corner</span>. All Rights Reserved.</p>
+  </footer>
+  <script src="script.js"></script>
+</body>
+
+</html>
